@@ -131,6 +131,8 @@ To get the reason label in Hungarian, pass the response's `reasonCode` to `Reaso
 
 Order status changes are the endorsed and ideal events to trigger these API calls.
 
+> **You must not submit a negative Signal** if the customer lawfully exercises their right of withdrawal, or if the order cannot be fulfilled due to an error by the Webshop or the logistics provider. When building the integration, make sure these cases do not trigger a negative Signal. An order status such as “returned” or “delivery failed” is not sufficient on its own: you must also take the reason for that status into account.
+
 ```php
   use UtanvetEllenor\Client;
 
